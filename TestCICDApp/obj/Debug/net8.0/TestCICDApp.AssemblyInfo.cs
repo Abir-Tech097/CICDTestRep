@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TestCICDApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cb15f66aba18459d3340a22ae7397fd0c662770a")]
 [assembly: System.Reflection.AssemblyProductAttribute("TestCICDApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TestCICDApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

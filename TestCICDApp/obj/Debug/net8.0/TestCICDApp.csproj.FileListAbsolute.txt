@@ -30,3 +30,4 @@ E:\CICD\TestCICDApp\TestCICDApp\obj\Debug\net8.0\refint\TestCICDApp.dll
 E:\CICD\TestCICDApp\TestCICDApp\obj\Debug\net8.0\TestCICDApp.pdb
 E:\CICD\TestCICDApp\TestCICDApp\obj\Debug\net8.0\TestCICDApp.genruntimeconfig.cache
 E:\CICD\TestCICDApp\TestCICDApp\obj\Debug\net8.0\ref\TestCICDApp.dll
+E:\CICD\TestCICDApp\TestCICDApp\obj\Debug\net8.0\TestCICDApp.sourcelink.json
