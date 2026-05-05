@@ -12,24 +12,41 @@ jobs:
     env:
       IIS_PATH: 'C:\inetpub\wwwroot\TestCICDApp'
       APP_POOL: "TestCICD"
+      PROJECT_PATH: "TestCICDApp/TestCICDApp.csproj"
+      PUBLISH_PATH: "publish"
 
     steps:
+      # =========================
+      # CHECKOUT
+      # =========================
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      # =========================
+      # SETUP DOTNET
+      # =========================
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
 
+      # =========================
+      # RESTORE
+      # =========================
       - name: Restore
-        run: dotnet restore TestCICDApp
+        run: dotnet restore
 
+      # =========================
+      # BUILD
+      # =========================
       - name: Build
-        run: dotnet build TestCICDApp --configuration Release --no-restore
+        run: dotnet build -c Release --no-restore
 
+      # =========================
+      # PUBLISH
+      # =========================
       - name: Publish
-        run: dotnet publish Loan-API/TestCICDApp.csproj -c Release -o publish
+        run: dotnet publish ${{ env.PROJECT_PATH }} -c Release -o ${{ env.PUBLISH_PATH }}
 
       # =========================
       # STOP IIS APP POOL (SAFE)
@@ -41,14 +58,21 @@ jobs:
 
           $pool = "${{ env.APP_POOL }}"
 
-          if ((Get-WebAppPoolState $pool -ErrorAction SilentlyContinue).Value -eq "Started") {
-              Stop-WebAppPool -Name $pool
-          } else {
-              Write-Host "App Pool already stopped or not found, skipping stop."
+          if (Test-Path "IIS:\AppPools\$pool") {
+              if ((Get-WebAppPoolState $pool).Value -eq "Started") {
+                  Stop-WebAppPool -Name $pool
+                  Write-Host "App Pool stopped."
+              }
+              else {
+                  Write-Host "App Pool already stopped."
+              }
+          }
+          else {
+              Write-Host "App Pool not found."
           }
 
       # =========================
-      # CLEAN FOLDER (SAFE)
+      # CLEAN IIS FOLDER
       # =========================
       - name: Clean IIS Folder
         shell: powershell
@@ -57,23 +81,37 @@ jobs:
 
           if (Test-Path $path) {
               Remove-Item "$path\*" -Recurse -Force -ErrorAction SilentlyContinue
+              Write-Host "Old files cleaned."
+          }
+          else {
+              New-Item -ItemType Directory -Path $path | Out-Null
+              Write-Host "Folder created."
           }
 
       # =========================
-      # COPY FILES (ROBUST FIX)
+      # COPY FILES (ROBUST ROBOCOPY)
       # =========================
       - name: Copy Files
         shell: powershell
         run: |
-          robocopy publish "${{ env.IIS_PATH }}" /MIR
+          $source = "${{ env.PUBLISH_PATH }}"
+          $dest = "${{ env.IIS_PATH }}"
 
-          if ($LASTEXITCODE -le 7) {
+          robocopy $source $dest /MIR /R:2 /W:2
+
+          $code = $LASTEXITCODE
+
+          if ($code -le 7) {
+              Write-Host "Robocopy success with code $code"
               exit 0
-          } else {
-              exit $LASTEXITCODE
           }
+          else {
+              Write-Error "Robocopy failed with code $code"
+              exit $code
+          }
+
       # =========================
-      # START IIS APP POOL (SAFE)
+      # START IIS APP POOL
       # =========================
       - name: Start IIS App Pool
         shell: powershell
@@ -82,8 +120,15 @@ jobs:
 
           $pool = "${{ env.APP_POOL }}"
 
-          if ((Get-WebAppPoolState $pool -ErrorAction SilentlyContinue).Value -eq "Stopped") {
-              Start-WebAppPool -Name $pool
-          } else {
-              Write-Host "App Pool already running or not found."
+          if (Test-Path "IIS:\AppPools\$pool") {
+              if ((Get-WebAppPoolState $pool).Value -eq "Stopped") {
+                  Start-WebAppPool -Name $pool
+                  Write-Host "App Pool started."
+              }
+              else {
+                  Write-Host "App Pool already running."
+              }
+          }
+          else {
+              Write-Host "App Pool not found."
           }

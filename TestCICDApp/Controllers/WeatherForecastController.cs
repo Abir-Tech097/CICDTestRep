@@ -8,7 +8,7 @@ namespace TestCICDApp.Controllers
     {
         private static readonly string[] Summaries = new[]
         {
-            "ABC", "BCC", "CICD", "ADD", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching", "TestApp"
+            "ABC", "BCC", "CICD", "ADD", "GG", "Warm", "Balmy", "Hot", "Sweltering", "Scorching", "TestApp"
         };
 
         private readonly ILogger<WeatherForecastController> _logger;
