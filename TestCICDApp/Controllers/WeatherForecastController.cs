@@ -6,9 +6,10 @@ namespace TestCICDApp.Controllers
     [Route("[controller]")]
     public class WeatherForecastController : ControllerBase
     {
-        private static readonly string[] Summaries = new[]
+        private static readonly string[] Summaries =
         {
-            "ABC", "BCC", "CICD", "ADD", "GG", "Warm", "Balmy", "Hot", "Sweltering", "Scorching", "TestApp"
+            "ABC", "BCC", "CICD", "ADD", "GG",
+            "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
         };
 
         private readonly ILogger<WeatherForecastController> _logger;
