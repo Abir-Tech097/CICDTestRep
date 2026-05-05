@@ -1,0 +1,6 @@
+@TestCICDApp_HostAddress = http://localhost:5186
+
+GET {{TestCICDApp_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

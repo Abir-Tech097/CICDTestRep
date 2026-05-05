@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "Cu0q+nk+2Hd0SFfC1Z7JAwxLWS8Zco2Y1pk/cGx9qbA=",
+  "Source": "TestCICDApp",
+  "BasePath": "_content/TestCICDApp",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
